@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: shell(~{::title}, 'courses', ~{::main})}">
+<head><title th:text="${pageTitle} + ' | CampusFlow'">Course | CampusFlow</title></head>
+<body>
+<main class="cf-content">
+  <div class="cf-page-heading"><div><p class="cf-eyebrow">ACADEMIC CATALOGUE</p><h1 th:text="${pageTitle}">Add course</h1><p>Course codes must be unique.</p></div></div>
+  <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+  <section class="cf-panel cf-form-panel">
+    <form method="post" th:action="@{/courses}" th:object="${course}">
+      <input type="hidden" th:field="*{courseId}">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="courseCode">Course code</label><input id="courseCode" class="form-control text-uppercase" th:field="*{courseCode}" maxlength="20" required placeholder="e.g. COM121"></div>
+        <div class="col-md-6"><label class="form-label" for="courseTitle">Course title</label><input id="courseTitle" class="form-control" th:field="*{courseTitle}" maxlength="150" required></div>
+        <div class="col-md-4"><label class="form-label" for="creditUnits">Credit units</label><input id="creditUnits" class="form-control" type="number" min="1" max="10" th:field="*{creditUnits}" required></div>
+        <div class="col-md-4"><label class="form-label" for="level">Level</label><select id="level" class="form-select" th:field="*{level}" required><option value="">Choose level</option><option value="1">ND1</option><option value="2">ND2</option></select></div>
+        <div class="col-md-4"><label class="form-label" for="departmentId">Department</label><select id="departmentId" class="form-select" th:field="*{departmentId}" required><option value="">Choose department</option><option th:each="d : ${departments}" th:value="${d.departmentId}" th:text="${d.departmentName + ' — ' + d.faculty}"></option></select></div>
+      </div>
+      <div class="d-flex gap-2 mt-4"><button class="btn btn-primary" type="submit">Save course</button><a class="btn btn-outline-secondary" th:href="@{/courses}">Cancel</a></div>
+    </form>
+  </section>
+</main>
+</body></html>

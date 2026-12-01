@@ -1,0 +1,16 @@
+/* CampusFlow catalogue additions; preserves the existing visual system. */
+.cf-page-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.cf-page-heading h1{font-size:clamp(1.45rem,2vw,2rem);font-weight:800;margin:.1rem 0 .35rem}
+.cf-page-heading p{margin:0;opacity:.72}
+.cf-eyebrow{font-size:.7rem!important;letter-spacing:.13em;font-weight:800;color:#8b8cf8;opacity:1!important}
+.cf-panel{padding:1.25rem;border:1px solid var(--cf-border,rgba(130,140,170,.2));border-radius:18px;background:var(--cf-card,rgba(255,255,255,.035));box-shadow:0 8px 28px rgba(0,0,0,.06)}
+.cf-filter-row{display:flex;gap:.65rem;max-width:680px;margin-bottom:1.2rem}
+.cf-filter-row .form-control{min-width:180px}
+.cf-data-table{margin:0}
+.cf-data-table thead th{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.68;border-bottom-width:1px}
+.cf-data-table td,.cf-data-table th{padding:.9rem .7rem;vertical-align:middle}
+.cf-empty{text-align:center;padding:2.5rem!important;opacity:.65}
+.cf-form-panel{max-width:850px}
+.cf-form-panel .form-label{font-weight:700;font-size:.86rem}
+.cf-form-panel .form-control,.cf-form-panel .form-select,.cf-filter-row .form-control{border-radius:10px;padding:.7rem .85rem}
+@media(max-width:640px){.cf-page-heading{align-items:flex-start;flex-direction:column}.cf-filter-row{flex-wrap:wrap}.cf-filter-row .form-control{flex-basis:100%}}

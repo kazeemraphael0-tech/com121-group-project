@@ -1,22 +1,23 @@
-CAMPUSFLOW PHASE 1B - COMPLETE FILE OVERLAY
+CAMPUSFLOW CATALOGUE STAGE 1
 
-This ZIP contains the 17 Phase 1B project files, arranged from the project root.
-Extract the ZIP directly into:
+Project root:
 C:\Users\femij\IdeaProjects\com121-group-project
 
-When Windows asks whether to replace existing files, choose Replace for the listed
-Batch 1B files. The ZIP does not contain .git, target, .env, database data, or any
-other team member's source files.
+Before applying:
+- Stop the application.
+- Make a local backup of the project folder.
+- Do not run schema.sql or any DROP/TRUNCATE statements.
 
-After extraction, open PowerShell in the project root and run:
+Apply:
+- Extract the ZIP into the project root.
+- Preserve the directory structure and replace only the files listed in MANIFEST.md.
+- Open PowerShell in the project root and run:
+  mvn test
+  mvn spring-boot:run
 
-  git status --short
-  git diff --check
-  & "C:\Program Files\JetBrains\IntelliJ IDEA 2026.3.0.1\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" clean compile
+After startup and login:
+- Departments: http://localhost:8080/departments
+- Courses: http://localhost:8080/courses
 
-The Maven command may download the validation dependency and therefore needs network
-access the first time. Do not start the application or proceed to Phase 1C until the
-compile result is reviewed.
-
-Important: This package has not been compiled against your local project. It is a
-complete Batch 1B overlay assembled from the code supplied in the conversation.
+The application requires migration 001 to have been applied to student_management_db.
+No GitHub changes are made by this ZIP.

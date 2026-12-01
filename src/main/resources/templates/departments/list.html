@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: shell(~{::title}, 'departments', ~{::main})}">
+<head><title>Departments | CampusFlow</title></head>
+<body>
+<main class="cf-content">
+  <div class="cf-page-heading">
+    <div><p class="cf-eyebrow">ACADEMIC CATALOGUE</p><h1>Departments</h1><p>Manage departments and their faculties.</p></div>
+    <a class="btn btn-primary" th:href="@{/departments/new}"><i class="bi bi-plus-lg"></i> Add department</a>
+  </div>
+  <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+  <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+  <section class="cf-panel">
+    <form class="cf-filter-row" method="get" th:action="@{/departments}">
+      <input class="form-control" type="search" name="q" th:value="${q}" placeholder="Search department or faculty">
+      <button class="btn btn-outline-primary" type="submit">Search</button>
+      <a class="btn btn-outline-secondary" th:href="@{/departments}">Clear</a>
+    </form>
+    <div class="table-responsive">
+      <table class="table align-middle cf-data-table">
+        <thead><tr><th>Department</th><th>Faculty</th><th>Actions</th></tr></thead>
+        <tbody>
+        <tr th:each="d : ${departments}">
+          <td class="fw-semibold" th:text="${d.departmentName}">Computer Science</td>
+          <td th:text="${d.faculty}">Faculty of Science</td>
+          <td class="text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" th:href="@{/departments/{id}/edit(id=${d.departmentId})}">Edit</a>
+            <form class="d-inline" method="post" th:action="@{/departments/{id}/delete(id=${d.departmentId})}" onsubmit="return confirm('Delete this department?');">
+              <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(departments)}"><td colspan="3" class="cf-empty">No departments found. Add your first department to begin.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body></html>
