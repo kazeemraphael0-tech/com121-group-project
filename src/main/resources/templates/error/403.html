@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access denied | CampusFlow</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+  <link rel="stylesheet" th:href="@{/css/campusflow-modules.css}">
+</head>
+<body>
+  <div class="cf-app">
+    <main class="cf-error-page">
+      <section class="cf-error-card">
+        <div class="cf-error-code">403</div>
+        <h1>Access denied</h1>
+        <p>You do not have permission to do that, or your session has expired. Go back and try again, or sign in again.</p>
+        <a class="cf-btn cf-btn-primary" th:href="@{/dashboard}"><i class="bi bi-grid-1x2-fill"></i>Back to dashboard</a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

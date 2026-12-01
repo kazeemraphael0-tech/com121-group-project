@@ -1,4 +1,3 @@
-
 package com.group8.studentmanagement.config;
 
 import com.group8.studentmanagement.service.CustomUserDetailsService;
@@ -29,9 +28,7 @@ public class SecurityConfig {
 
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(userDetailsService);
-
         provider.setPasswordEncoder(passwordEncoder());
-
         return provider;
     }
 
@@ -52,9 +49,15 @@ public class SecurityConfig {
         } else {
             http
                 .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/login", "/css/**", "/images/**").permitAll()
+                    .requestMatchers(
+                        "/login",
+                        "/css/**",
+                        "/js/**",
+                        "/images/**",
+                        "/error"
+                    ).permitAll()
                     .requestMatchers("/dashboard/**").hasRole("ADMIN")
-                    .anyRequest().authenticated()
+                    .anyRequest().hasRole("ADMIN")
                 )
                 .formLogin(form -> form
                     .loginPage("/login")

@@ -1,150 +1,35 @@
 <!DOCTYPE html>
 <!--
-  CampusFlow - Main Dashboard (Member 16)
-  Stack: HTML5 + CSS3 + Bootstrap 5 (CDN) + Thymeleaf. No custom JavaScript.
-
-  Static preview : double-click this file. The th:* attributes are ignored by the
-                   browser, so the demo values written inside the tags are shown.
-  Spring Boot    : move to src/main/resources/templates/dashboard.html
-                   (CSS goes to src/main/resources/static/css/dashboard.css).
-                   Thymeleaf then replaces the demo values with model attributes
-                   supplied by DashboardController. See README.md.
+  CampusFlow - Main Dashboard (Member 16 design, moved onto the shared layout).
+  Layout (sidebar, header, theme toggle, mobile menu) comes from fragments/layout.html.
+  The original standalone preview remains in member16-dashboard-preview/.
 -->
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: shell(~{::title}, 'dashboard', ~{::main})}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard | CampusFlow</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/dashboard.css" th:href="@{/css/dashboard.css}">
 </head>
 <body>
 
-  <!-- CSS-only state holders (checkbox + label technique). Must stay BEFORE .cf-app. -->
-  <input type="checkbox" id="theme-toggle" class="visually-hidden" role="switch" aria-label="Switch between dark and light theme">
-  <input type="checkbox" id="nav-toggle" class="visually-hidden" aria-label="Open or close the navigation menu">
-
-  <div class="cf-app">
-
-    <!-- ============ SIDEBAR ============ -->
-    <aside class="cf-sidebar" id="sidebar" aria-label="Main navigation">
-      <a class="cf-brand" href="#" th:href="@{/dashboard}">
-        <span class="cf-brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
-        <span class="cf-brand-name">Campus<span>Flow</span></span>
-      </a>
-      <label for="nav-toggle" class="cf-close-btn" aria-label="Close navigation"><i class="bi bi-x-lg"></i></label>
-
-      <nav class="cf-nav">
-        <a class="cf-nav-link active" href="#" th:href="@{/dashboard}" aria-current="page"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
-        <a class="cf-nav-link" href="#" th:href="@{/students}"><i class="bi bi-people-fill"></i>Students</a>
-        <a class="cf-nav-link" href="#" th:href="@{/courses}"><i class="bi bi-journal-bookmark-fill"></i>Courses</a>
-        <a class="cf-nav-link" href="#" th:href="@{/departments}"><i class="bi bi-building-fill"></i>Departments</a>
-        <a class="cf-nav-link" href="#" th:href="@{/attendance}"><i class="bi bi-calendar-check-fill"></i>Attendance</a>
-        <a class="cf-nav-link" href="#" th:href="@{/results}"><i class="bi bi-award-fill"></i>Results</a>
-        <a class="cf-nav-link" href="#" th:href="@{/reports}"><i class="bi bi-bar-chart-line-fill"></i>Reports</a>
-        <a class="cf-nav-link" href="#" th:href="@{/settings}"><i class="bi bi-gear-fill"></i>Settings</a>
-      </nav>
-
-      <div class="cf-side-note">
-        <i class="bi bi-plug"></i>
-        <p>Module links are wired for Spring Boot routes. They go live when each member's module is merged.</p>
-      </div>
-    </aside>
-
-    <!-- Backdrop for the mobile menu (clicking it closes the menu) -->
-    <label for="nav-toggle" class="cf-backdrop" aria-hidden="true"></label>
-
-    <!-- ============ MAIN ============ -->
-    <div class="cf-main">
-
-      <!-- HEADER -->
-      <header class="cf-header">
-        <label for="nav-toggle" class="cf-icon-btn cf-menu-btn" role="button" aria-label="Toggle navigation" tabindex="0">
-          <i class="bi bi-list"></i>
-        </label>
-
-        <a class="cf-brand cf-brand-mobile" href="#" th:href="@{/dashboard}">
-          <span class="cf-brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
-          <span class="cf-brand-name">Campus<span>Flow</span></span>
-        </a>
-
-        <!-- Search submits as a normal GET form. Needs the Students module to read ?q= -->
-        <form class="cf-search" role="search" action="#" th:action="@{/students}" method="get">
-          <i class="bi bi-search"></i>
-          <input type="search" name="q" class="form-control" placeholder="Search students, courses..." aria-label="Search">
-        </form>
-
-        <div class="cf-header-actions">
-          <!-- Theme switch (CSS only) -->
-          <label for="theme-toggle" class="cf-icon-btn cf-theme-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
-            <i class="bi bi-moon-stars-fill icon-dark"></i>
-            <i class="bi bi-sun-fill icon-light"></i>
-          </label>
-
-          <!-- Notifications dropdown (native <details>, no JS) -->
-          <details class="cf-dropdown">
-            <summary class="cf-icon-btn" aria-label="Notifications">
-              <i class="bi bi-bell-fill"></i><span class="cf-dot"></span>
-            </summary>
-            <div class="cf-menu cf-menu-wide">
-              <div class="cf-menu-head">Notifications <span class="badge cf-badge-demo">Demo</span></div>
-              <div class="cf-menu-item"><i class="bi bi-person-plus"></i><div><strong>New registration</strong><small>A new student account is awaiting review.</small></div></div>
-              <div class="cf-menu-item"><i class="bi bi-calendar-check"></i><div><strong>Attendance recorded</strong><small>Morning attendance was submitted.</small></div></div>
-              <div class="cf-menu-foot">Live notifications need a backend feed.</div>
-            </div>
-          </details>
-
-          <!-- Profile dropdown -->
-          <details class="cf-dropdown">
-            <summary class="cf-profile" aria-label="Administrator menu">
-              <span class="cf-avatar" th:text="${adminInitials} ?: 'AD'">AD</span>
-              <span class="cf-profile-text">
-                <strong th:text="${adminName} ?: 'Administrator'">Administrator</strong>
-                <small>System Admin</small>
-              </span>
-              <i class="bi bi-chevron-down cf-chevron"></i>
-            </summary>
-            <div class="cf-menu">
-              <a class="cf-menu-item" href="#" th:href="@{/profile}"><i class="bi bi-person-circle"></i><div><strong>My profile</strong></div></a>
-              <a class="cf-menu-item" href="#" th:href="@{/settings}"><i class="bi bi-gear"></i><div><strong>Settings</strong></div></a>
-              <!-- Spring Security logout must be a POST; th:action adds the CSRF token automatically -->
-              <form action="#" th:action="@{/logout}" method="post" class="m-0">
-                <button type="submit" class="cf-menu-item cf-menu-btn-row"><i class="bi bi-box-arrow-right"></i><div><strong>Log out</strong></div></button>
-              </form>
-            </div>
-          </details>
-        </div>
-      </header>
-
-      <!-- CONTENT -->
       <main class="cf-content">
 
-        <!-- Shown only while the controller has not supplied real data (th:if is ignored in static preview) -->
-        <div class="cf-demo-banner" th:if="${totalStudents == null}">
-          <i class="bi bi-info-circle-fill"></i>
-          <span><strong>Preview mode.</strong> Figures, charts and activities below are demonstration data until DashboardController supplies them.</span>
-        </div>
+        <div th:replace="~{fragments/components :: flash}"></div>
 
         <!-- Welcome -->
         <section class="cf-welcome">
           <div>
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb mb-2">
-                <li class="breadcrumb-item"><a href="#" th:href="@{/dashboard}">CampusFlow</a></li>
+                <li class="breadcrumb-item"><a th:href="@{/dashboard}">CampusFlow</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
               </ol>
             </nav>
-            <h1 th:text="'Welcome back, ' + (${adminName} ?: 'Administrator') + '!'">Welcome back, Administrator!</h1>
+            <h1 th:text="${'Welcome back, ' + adminName + '!'}">Welcome back, Administrator!</h1>
             <p>Here is a snapshot of students, courses, departments and attendance across the institution.</p>
           </div>
           <div class="cf-date">
             <i class="bi bi-calendar3"></i>
-            <span th:text="${#dates.format(#dates.createNow(), 'EEEE, dd MMMM yyyy')}">Monday, 30 November 2026</span>
+            <span th:text="${todayLabel}">Monday, 30 November 2026</span>
           </div>
         </section>
 
@@ -155,8 +40,9 @@
               <div class="cf-stat-icon tone-blue"><i class="bi bi-people-fill"></i></div>
               <div class="cf-stat-body">
                 <span class="cf-stat-label">Total Students</span>
-                <strong class="cf-stat-value" th:text="${totalStudents} ?: '—'">1,248</strong>
-                <span class="cf-trend up"><i class="bi bi-arrow-up-right"></i>4.2% <em>vs last term</em></span>
+                <strong class="cf-stat-value"
+                        th:text="${totalStudents != null ? #numbers.formatInteger(totalStudents, 1, 'COMMA') : '—'}">0</strong>
+                <span class="cf-stat-note">Registered in the system</span>
               </div>
             </article>
           </div>
@@ -165,8 +51,9 @@
               <div class="cf-stat-icon tone-purple"><i class="bi bi-journal-bookmark-fill"></i></div>
               <div class="cf-stat-body">
                 <span class="cf-stat-label">Total Courses</span>
-                <strong class="cf-stat-value" th:text="${totalCourses} ?: '—'">86</strong>
-                <span class="cf-trend up"><i class="bi bi-arrow-up-right"></i>2 new <em>this term</em></span>
+                <strong class="cf-stat-value"
+                        th:text="${totalCourses != null ? #numbers.formatInteger(totalCourses, 1, 'COMMA') : '—'}">—</strong>
+                <span class="cf-stat-note">Available in a later phase</span>
               </div>
             </article>
           </div>
@@ -175,8 +62,10 @@
               <div class="cf-stat-icon tone-cyan"><i class="bi bi-building-fill"></i></div>
               <div class="cf-stat-body">
                 <span class="cf-stat-label">Total Departments</span>
-                <strong class="cf-stat-value" th:text="${totalDepartments} ?: '—'">12</strong>
-                <span class="cf-trend flat"><i class="bi bi-dash"></i>No change</span>
+                <strong class="cf-stat-value"
+                        th:text="${totalDepartments != null ? #numbers.formatInteger(totalDepartments, 1, 'COMMA') : '—'}">—</strong>
+                <span class="cf-stat-note"
+                      th:text="${totalDepartments != null ? 'Registered departments' : 'Department count not connected yet'}">Department count not connected yet</span>
               </div>
             </article>
           </div>
@@ -185,14 +74,14 @@
               <div class="cf-stat-icon tone-green"><i class="bi bi-calendar-check-fill"></i></div>
               <div class="cf-stat-body">
                 <span class="cf-stat-label">Today's Attendance</span>
-                <strong class="cf-stat-value" th:text="${todaysAttendance} ?: '—'">92%</strong>
-                <span class="cf-trend down"><i class="bi bi-arrow-down-right"></i>1.1% <em>vs yesterday</em></span>
+                <strong class="cf-stat-value" th:text="${todaysAttendance != null ? todaysAttendance : '—'}">—</strong>
+                <span class="cf-stat-note">Available in a later phase</span>
               </div>
             </article>
           </div>
         </section>
 
-        <!-- Analytics -->
+        <!-- Analytics (demonstration charts until the Phase 5 rework) -->
         <section class="row g-3 g-xl-4 mt-0 mt-xl-1" aria-label="Analytics">
           <div class="col-12 col-xl-8">
             <article class="cf-card h-100">
@@ -209,7 +98,7 @@
                 <li><span class="swatch sw-purple"></span>Returning students</li>
               </ul>
 
-              <div class="cf-bars" role="img" aria-label="Bar chart of new and returning students from June to November">
+              <div class="cf-bars" role="img" aria-label="Demonstration bar chart of new and returning students from June to November">
                 <div class="cf-bar-group"><div class="cf-bar-pair"><span class="cf-bar b-blue" style="--h:46" data-v="92"></span><span class="cf-bar b-purple" style="--h:30" data-v="60"></span></div><span class="cf-bar-x">Jun</span></div>
                 <div class="cf-bar-group"><div class="cf-bar-pair"><span class="cf-bar b-blue" style="--h:58" data-v="116"></span><span class="cf-bar b-purple" style="--h:36" data-v="72"></span></div><span class="cf-bar-x">Jul</span></div>
                 <div class="cf-bar-group"><div class="cf-bar-pair"><span class="cf-bar b-blue" style="--h:74" data-v="148"></span><span class="cf-bar b-purple" style="--h:44" data-v="88"></span></div><span class="cf-bar-x">Aug</span></div>
@@ -231,7 +120,7 @@
               </header>
 
               <div class="cf-donut-wrap">
-                <div class="cf-donut" role="img" aria-label="Donut chart: 82 percent present, 10 percent late, 8 percent absent">
+                <div class="cf-donut" role="img" aria-label="Demonstration donut chart: 82 percent present, 10 percent late, 8 percent absent">
                   <div class="cf-donut-center"><strong>92%</strong><small>Present or late</small></div>
                 </div>
               </div>
@@ -254,36 +143,12 @@
                   <h2>Recent Activities</h2>
                   <p>Latest changes across the system</p>
                 </div>
-                <span class="badge cf-badge-demo">Demo data</span>
               </header>
 
               <ul class="cf-activity">
-                <!-- Real data: model attribute recentActivities, items with title, detail, timeAgo.
-                     The rows after the first are removed by Thymeleaf (th:remove="all"). -->
-                <li th:each="a : ${recentActivities}">
-                  <span class="cf-act-icon tone-blue"><i class="bi bi-person-plus-fill"></i></span>
-                  <div><strong th:text="${a.title}">New student registered</strong><small th:text="${a.detail}">Amina Yusuf joined Computer Science, Year 1</small></div>
-                  <time th:text="${a.timeAgo}">5 min ago</time>
-                </li>
-                <!--/*/
-                <li class="cf-empty" th:if="${recentActivities == null or #lists.isEmpty(recentActivities)}">
-                  <i class="bi bi-inbox"></i><span>No recent activity to show yet.</span>
-                </li>
-                /*/-->
-                <li th:remove="all">
-                  <span class="cf-act-icon tone-purple"><i class="bi bi-pencil-square"></i></span>
-                  <div><strong>Course information updated</strong><small>COM 121 syllabus and credit units revised</small></div>
-                  <time>32 min ago</time>
-                </li>
-                <li th:remove="all">
-                  <span class="cf-act-icon tone-green"><i class="bi bi-calendar-check-fill"></i></span>
-                  <div><strong>Attendance recorded</strong><small>Engineering, Year 2 morning session</small></div>
-                  <time>1 hr ago</time>
-                </li>
-                <li th:remove="all">
-                  <span class="cf-act-icon tone-cyan"><i class="bi bi-building-add"></i></span>
-                  <div><strong>Department information added</strong><small>Department of Data Science created</small></div>
-                  <time>Yesterday</time>
+                <li class="cf-empty">
+                  <i class="bi bi-inbox"></i>
+                  <span>No recent activity to show yet. Activity logging is introduced in a later phase.</span>
                 </li>
               </ul>
             </article>
@@ -299,41 +164,34 @@
               </header>
 
               <div class="cf-actions">
-                <a class="cf-action" href="#" th:href="@{/students/add}">
+                <a class="cf-action" th:href="@{/students/add}">
                   <span class="cf-stat-icon tone-blue"><i class="bi bi-person-plus-fill"></i></span>
                   <strong>Add Student</strong>
                   <small>Register a new student</small>
-                  <span class="badge cf-badge-pending">Link pending</span>
                 </a>
-                <a class="cf-action" href="#" th:href="@{/students}">
+                <a class="cf-action" th:href="@{/students}">
                   <span class="cf-stat-icon tone-cyan"><i class="bi bi-people-fill"></i></span>
                   <strong>View Students</strong>
                   <small>Browse all records</small>
-                  <span class="badge cf-badge-pending">Link pending</span>
                 </a>
-                <a class="cf-action" href="#" th:href="@{/courses}">
+                <div class="cf-action cf-action-disabled" aria-disabled="true">
                   <span class="cf-stat-icon tone-purple"><i class="bi bi-journal-bookmark-fill"></i></span>
                   <strong>Manage Courses</strong>
                   <small>Edit the course catalogue</small>
-                  <span class="badge cf-badge-pending">Link pending</span>
-                </a>
-                <a class="cf-action" href="#" th:href="@{/reports}">
+                  <span class="badge cf-badge-pending">Coming soon</span>
+                </div>
+                <div class="cf-action cf-action-disabled" aria-disabled="true">
                   <span class="cf-stat-icon tone-green"><i class="bi bi-bar-chart-line-fill"></i></span>
                   <strong>View Reports</strong>
                   <small>Summaries and exports</small>
-                  <span class="badge cf-badge-pending">Link pending</span>
-                </a>
+                  <span class="badge cf-badge-pending">Coming soon</span>
+                </div>
               </div>
             </article>
           </div>
         </section>
 
-        <footer class="cf-footer">
-          &copy; CampusFlow Student Management System &middot; COM 121 Group 8
-        </footer>
       </main>
-    </div>
-  </div>
 
 </body>
 </html>

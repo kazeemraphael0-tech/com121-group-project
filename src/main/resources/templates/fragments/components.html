@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  Reusable CampusFlow components.
+
+  flash        : success / error alerts from RedirectAttributes flash attributes
+                 "flashSuccess" and "flashError".
+                 <div th:replace="~{fragments/components :: flash}"></div>
+
+  pageHead     : breadcrumb, title and subtitle for the left side of .cf-welcome.
+                 <div th:replace="~{fragments/components :: pageHead('Students', 'Student records', 'Manage students')}"></div>
+
+  emptyState   : icon (a bootstrap-icons class such as 'bi-inbox'), title, text.
+                 <div th:replace="~{fragments/components :: emptyState('bi-inbox', 'No students yet', 'Add the first student.')}"></div>
+
+  pager        : needs model attributes
+                   page      (Spring Data Page)
+                   pagePath  (for example '/students')
+                   pageQuery (encoded filters without page, from QueryStrings.build)
+                 <div th:replace="~{fragments/components :: pager}"></div>
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+  <th:block th:fragment="flash">
+    <div class="cf-alert cf-alert-success" role="status" th:if="${flashSuccess}">
+      <i class="bi bi-check-circle-fill"></i><span th:text="${flashSuccess}">Saved.</span>
+    </div>
+    <div class="cf-alert cf-alert-error" role="alert" th:if="${flashError}">
+      <i class="bi bi-exclamation-circle-fill"></i><span th:text="${flashError}">Something went wrong.</span>
+    </div>
+  </th:block>
+
+  <div th:fragment="pageHead(crumb, title, subtitle)">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a th:href="@{/dashboard}">CampusFlow</a></li>
+        <li class="breadcrumb-item active" aria-current="page" th:text="${crumb}">Section</li>
+      </ol>
+    </nav>
+    <h1 th:text="${title}">Title</h1>
+    <p th:text="${subtitle}">Subtitle</p>
+  </div>
+
+  <div class="cf-empty-state" th:fragment="emptyState(icon, title, text)">
+    <i class="bi" th:classappend="${icon}"></i>
+    <strong th:text="${title}">Nothing here yet</strong>
+    <span th:text="${text}">Nothing to show.</span>
+  </div>
+
+  <nav class="cf-pager" aria-label="Pagination"
+       th:fragment="pager"
+       th:if="${page != null and page.totalElements > 0}"
+       th:with="firstPage=${page.number > 2 ? page.number - 2 : 0},
+                lastPage=${page.number + 2 < page.totalPages - 1 ? page.number + 2 : page.totalPages - 1},
+                base=${pagePath + (pageQuery == null or pageQuery == '' ? '?' : '?' + pageQuery + '&')}">
+    <span class="cf-pager-info">
+      Showing
+      <b th:text="${page.number * page.size + 1}">1</b>&ndash;<b th:text="${page.number * page.size + page.numberOfElements}">10</b>
+      of <b th:text="${page.totalElements}">0</b>
+    </span>
+
+    <ul class="cf-pager-list" th:if="${page.totalPages > 1}">
+      <li>
+        <a class="cf-page-link" th:if="${!page.first}"
+           th:href="@{${base + 'page=' + (page.number - 1)}}" aria-label="Previous page"><i class="bi bi-chevron-left"></i></a>
+        <span class="cf-page-link disabled" th:if="${page.first}"><i class="bi bi-chevron-left"></i></span>
+      </li>
+
+      <li th:each="n : ${#numbers.sequence(firstPage, lastPage)}">
+        <a class="cf-page-link" th:classappend="${n == page.number} ? 'active'"
+           th:href="@{${base + 'page=' + n}}" th:text="${n + 1}"
+           th:aria-current="${n == page.number} ? 'page'">1</a>
+      </li>
+
+      <li>
+        <a class="cf-page-link" th:if="${!page.last}"
+           th:href="@{${base + 'page=' + (page.number + 1)}}" aria-label="Next page"><i class="bi bi-chevron-right"></i></a>
+        <span class="cf-page-link disabled" th:if="${page.last}"><i class="bi bi-chevron-right"></i></span>
+      </li>
+    </ul>
+  </nav>
+
+</body>
+</html>
