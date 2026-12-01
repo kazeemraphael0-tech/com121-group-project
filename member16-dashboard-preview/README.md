@@ -24,7 +24,7 @@ In the preview the browser ignores `th:*` attributes, so the demo values written
 | Feature | How |
 |---|---|
 | Dark / light theme switch (moon / sun button) | hidden checkbox + label |
-| Mobile sidebar open / close (menu button, tap the backdrop) | hidden checkbox + label |
+| Mobile sidebar open / close (menu button, close button, tap the backdrop) | hidden checkbox + label |
 | Notification and profile dropdowns | native HTML `<details>` |
 | Entrance, hover, chart and dropdown animations | CSS keyframes / transitions |
 | Reduced-motion support | `prefers-reduced-motion` |
@@ -65,7 +65,7 @@ public class DashboardController {
 | `totalCourses` | Total Courses card | needs Courses module |
 | `totalDepartments` | Total Departments card | needs Departments module |
 | `todaysAttendance` (e.g. `"92%"`) | Today's Attendance card | needs Attendance module |
-| `recentActivities` (items with `title`, `detail`, `timeAgo`) | Recent Activities list | needs an activity log |
+| `recentActivities` (items with `title`, `detail`, `timeAgo`) | Recent Activities list; shows "No recent activity" when empty | needs an activity log |
 
 Also needed:
 - **Login redirect:** the existing login system must redirect to `/dashboard` after success, and `/dashboard` must be protected by it. This was not changed here.
@@ -74,3 +74,7 @@ Also needed:
 - **Logout:** posts to `/logout` with a CSRF token (Spring Security default).
 - **Charts:** the enrollment and attendance charts use fixed demo values (CSS custom properties in the HTML/CSS). Real data-driven charts need a chart library or server-side values, which is a decision for the group.
 - **Preview banner:** shown automatically while `totalStudents` is missing, and disappears once the controller supplies real data.
+
+## 4. Browser support
+
+Uses modern CSS (`:has()`, `color-mix()`, `@property`). Works in current Chrome, Edge, Firefox and Safari. Very old browsers will show less polished colours and no donut animation, but the content stays readable.

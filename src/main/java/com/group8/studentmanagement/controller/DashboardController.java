@@ -1,6 +1,8 @@
 
 package com.group8.studentmanagement.controller;
 
+import com.group8.studentmanagement.service.StudentService;
+
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -10,12 +12,18 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class DashboardController {
 
+    private final StudentService studentService;
+
+    public DashboardController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
     @GetMapping("/dashboard")
     public String showDashboard(
             @AuthenticationPrincipal UserDetails userDetails,
             Model model) {
 
-        String username = "Developer";
+        String username = "Administrator";
 
         if (userDetails != null) {
             username = userDetails.getUsername();
@@ -28,6 +36,11 @@ public class DashboardController {
                 : username.toUpperCase();
 
         model.addAttribute("adminInitials", initials);
+
+        model.addAttribute(
+                "totalStudents",
+                studentService.getTotalStudents()
+        );
 
         return "dashboard";
     }

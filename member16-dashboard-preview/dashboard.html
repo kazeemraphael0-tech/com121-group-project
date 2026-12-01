@@ -26,7 +26,7 @@
 <body>
 
   <!-- CSS-only state holders (checkbox + label technique). Must stay BEFORE .cf-app. -->
-  <input type="checkbox" id="theme-toggle" class="visually-hidden" aria-label="Switch between dark and light theme">
+  <input type="checkbox" id="theme-toggle" class="visually-hidden" role="switch" aria-label="Switch between dark and light theme">
   <input type="checkbox" id="nav-toggle" class="visually-hidden" aria-label="Open or close the navigation menu">
 
   <div class="cf-app">
@@ -37,6 +37,7 @@
         <span class="cf-brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
         <span class="cf-brand-name">Campus<span>Flow</span></span>
       </a>
+      <label for="nav-toggle" class="cf-close-btn" aria-label="Close navigation"><i class="bi bi-x-lg"></i></label>
 
       <nav class="cf-nav">
         <a class="cf-nav-link active" href="#" th:href="@{/dashboard}" aria-current="page"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a>
@@ -80,7 +81,7 @@
 
         <div class="cf-header-actions">
           <!-- Theme switch (CSS only) -->
-          <label for="theme-toggle" class="cf-icon-btn cf-theme-btn" role="button" tabindex="0" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <label for="theme-toggle" class="cf-icon-btn cf-theme-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
             <i class="bi bi-moon-stars-fill icon-dark"></i>
             <i class="bi bi-sun-fill icon-light"></i>
           </label>
@@ -264,6 +265,11 @@
                   <div><strong th:text="${a.title}">New student registered</strong><small th:text="${a.detail}">Amina Yusuf joined Computer Science, Year 1</small></div>
                   <time th:text="${a.timeAgo}">5 min ago</time>
                 </li>
+                <!--/*/
+                <li class="cf-empty" th:if="${recentActivities == null or #lists.isEmpty(recentActivities)}">
+                  <i class="bi bi-inbox"></i><span>No recent activity to show yet.</span>
+                </li>
+                /*/-->
                 <li th:remove="all">
                   <span class="cf-act-icon tone-purple"><i class="bi bi-pencil-square"></i></span>
                   <div><strong>Course information updated</strong><small>COM 121 syllabus and credit units revised</small></div>

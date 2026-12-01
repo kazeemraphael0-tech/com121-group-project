@@ -37,4 +37,9 @@ public class StudentService {
     public void deleteStudent(Integer id) {
         studentRepository.deleteById(id);
     }
+
+    // Get total number of registered students
+    public long getTotalStudents() {
+        return studentRepository.count();
+    }
 }
