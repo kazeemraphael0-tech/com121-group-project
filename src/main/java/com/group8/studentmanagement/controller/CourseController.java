@@ -23,6 +23,9 @@ public class CourseController {
         model.addAttribute("courses", service.search(q));
         model.addAttribute("departments", departments.findAll());
         model.addAttribute("q", q == null ? "" : q);
+        java.util.Map<Integer, String> names = new java.util.HashMap<>();
+        for (Department d : departments.findAll()) names.put(d.getDepartmentId(), d.getDepartmentName());
+        model.addAttribute("departmentNames", names);
         return "courses/list";
     }
 

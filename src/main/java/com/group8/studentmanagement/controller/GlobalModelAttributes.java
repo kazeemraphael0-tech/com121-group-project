@@ -1,5 +1,6 @@
 package com.group8.studentmanagement.controller;
 
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
@@ -16,9 +17,11 @@ public class GlobalModelAttributes {
             DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy", Locale.ENGLISH);
 
     private final Clock clock;
+    private final JdbcTemplate jdbc;
 
-    public GlobalModelAttributes(Clock clock) {
+    public GlobalModelAttributes(Clock clock, JdbcTemplate jdbc) {
         this.clock = clock;
+        this.jdbc = jdbc;
     }
 
     @ModelAttribute("adminName")
@@ -27,7 +30,12 @@ public class GlobalModelAttributes {
                 || principal.getName().isBlank()) {
             return "Administrator";
         }
-        return principal.getName();
+        try {
+            return jdbc.query("SELECT COALESCE(ap.full_name,u.username) FROM users u LEFT JOIN admin_profiles ap ON ap.user_id=u.user_id WHERE u.username=?",
+                    rs -> rs.next() ? rs.getString(1) : principal.getName(), principal.getName());
+        } catch (Exception ignored) {
+            return principal.getName();
+        }
     }
 
     @ModelAttribute("adminInitials")

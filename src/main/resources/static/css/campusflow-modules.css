@@ -1,7 +1,7 @@
 /* ==========================================================================
    CampusFlow - shared module styles (tables, forms, buttons, alerts, pager).
-   Loaded after dashboard.css. Uses the same design tokens, so the dark and
-   light themes both apply. Everything lives inside .cf-app.
+   Loaded after dashboard.css. Uses the same dashboard design tokens (dark only).
+   Everything lives inside .cf-app.
    ========================================================================== */
 
 /* ---------- Helpers ---------- */
@@ -199,3 +199,180 @@ a.cf-page-link:hover { border-color: var(--blue); transform: translateY(-1px); }
   .cf-filters-actions .cf-btn { flex: 1; }
   .cf-pager { justify-content: center; }
 }
+
+/* ==========================================================================
+   Bootstrap bridge - the single place where Bootstrap's default (white/black)
+   components are mapped onto the CampusFlow dashboard design tokens.
+   Every page inherits this, so no page needs its own colours.
+   ========================================================================== */
+
+/* Re-point Bootstrap's own variables at the dashboard tokens */
+.cf-app {
+  --bs-body-color: var(--text);
+  --bs-body-bg: transparent;
+  --bs-border-color: var(--border);
+  --bs-secondary-color: var(--muted);
+  --bs-heading-color: var(--text);
+  --bs-link-color: var(--blue);
+  --bs-emphasis-color: var(--text);
+}
+.cf-app .text-secondary, .cf-app .text-muted, .cf-app .small.text-secondary { color: var(--muted) !important; }
+.cf-app hr { border-color: var(--border); opacity: 1; }
+.cf-app h1 { font-size: clamp(1.55rem, 2.6vw, 2.1rem); font-weight: 800; }
+.cf-app h2 { font-weight: 800; }
+.cf-app h5 { font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .9rem; }
+
+/* ---------- Page layout: every module page ---------- */
+.cf-content > h1 + p, .cf-content > h1 + .text-secondary { color: var(--muted); margin-top: .4rem; margin-bottom: 1.4rem; font-size: .95rem; max-width: 60ch; }
+.cf-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+.cf-page-heading h1 { margin: .1rem 0 0; }
+.cf-page-heading p { color: var(--muted); margin: .4rem 0 0; font-size: .95rem; }
+.cf-page-heading .cf-eyebrow { margin: 0; font-size: .7rem; letter-spacing: .13em; font-weight: 800; color: var(--purple); }
+
+/* ---------- Cards / panels (same as .cf-card) ---------- */
+.cf-app .card, .cf-panel {
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); --bs-card-bg: var(--card); --bs-card-border-color: var(--border);
+}
+.cf-panel { padding: 1.35rem; }
+.cf-form-panel { max-width: 850px; }
+.cf-app .card.p-3, .cf-app .card.p-4 { padding: 1.35rem !important; }
+.cf-app .table-responsive.card { overflow-x: auto; }
+
+/* ---------- Form controls ---------- */
+.cf-app .form-control, .cf-app .form-select {
+  background-color: color-mix(in srgb, var(--bg) 60%, var(--card));
+  border: 1px solid var(--border); border-radius: 12px;
+  color: var(--text); font-size: .9rem; padding: .65rem .9rem;
+  transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+.cf-app .form-select {
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2398a4cf' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+.cf-app .form-control::placeholder { color: var(--muted); opacity: .85; }
+.cf-app .form-control:focus, .cf-app .form-select:focus {
+  background-color: color-mix(in srgb, var(--bg) 60%, var(--card)); color: var(--text);
+  border-color: var(--blue); box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--blue) 22%, transparent);
+}
+.cf-app .form-control:disabled, .cf-app .form-select:disabled { opacity: .55; }
+.cf-app .form-control::-webkit-calendar-picker-indicator { filter: invert(.75); cursor: pointer; }
+.cf-app .form-select option { background: var(--card); color: var(--text); }
+.cf-app .form-label { color: var(--text); font-size: .82rem; font-weight: 600; margin-bottom: .4rem; }
+.cf-app input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px var(--card) inset; -webkit-text-fill-color: var(--text); }
+.cf-filter-row { display: flex; gap: .65rem; max-width: 680px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.cf-filter-row .form-control { flex: 1 1 220px; }
+
+/* ---------- Buttons (match dashboard brand gradient / .cf-btn) ---------- */
+.cf-app .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .62rem 1.05rem; border-radius: 12px; font-weight: 600; font-size: .88rem; line-height: 1.2;
+  transition: transform .25s var(--ease), box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+}
+.cf-app .btn:hover { transform: translateY(-2px); }
+.cf-app .btn-sm { padding: .4rem .7rem; font-size: .8rem; border-radius: 10px; }
+.cf-app .btn-primary {
+  background: var(--grad); border-color: transparent; color: #fff;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, .3);
+}
+.cf-app .btn-primary:hover, .cf-app .btn-primary:focus-visible { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 12px 26px rgba(99, 102, 241, .42); }
+.cf-app .btn-primary:disabled, .cf-app .btn-primary.disabled { background: var(--grad); border-color: transparent; opacity: .45; transform: none; box-shadow: none; }
+.cf-app .btn-outline-primary, .cf-app .btn-outline-secondary, .cf-app .btn-outline-danger {
+  background: var(--card); border: 1px solid var(--border); color: var(--text);
+}
+.cf-app .btn-outline-primary { color: var(--blue); }
+.cf-app .btn-outline-primary:hover, .cf-app .btn-outline-primary:focus-visible,
+.cf-app .btn-outline-secondary:hover, .cf-app .btn-outline-secondary:focus-visible { background: var(--card-hover); border-color: var(--blue); color: var(--text); }
+.cf-app .btn-outline-danger { color: var(--rose); }
+.cf-app .btn-outline-danger:hover, .cf-app .btn-outline-danger:focus-visible { background: color-mix(in srgb, var(--rose) 10%, var(--card)); border-color: var(--rose); color: var(--rose); }
+.cf-app .btn:disabled, .cf-app .btn.disabled { opacity: .45; transform: none; }
+.cf-app .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; box-shadow: none; }
+
+/* ---------- Tables ---------- */
+.cf-app .table {
+  --bs-table-bg: transparent; --bs-table-color: var(--text); --bs-table-border-color: var(--border);
+  --bs-table-striped-bg: transparent; --bs-table-hover-bg: color-mix(in srgb, var(--blue) 6%, transparent);
+  color: var(--text); margin-bottom: 0;
+}
+.cf-app .table > :not(caption) > * > * { background-color: transparent; color: var(--text); border-bottom-color: var(--border); padding: .85rem 1rem; box-shadow: none; }
+.cf-app .table thead th, .cf-data-table thead th {
+  font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap;
+  color: var(--muted); background: color-mix(in srgb, var(--blue) 5%, var(--card));
+}
+.cf-app .table tbody tr { transition: background-color .2s ease; }
+.cf-app .table tbody tr:hover > * { background-color: color-mix(in srgb, var(--blue) 6%, transparent); }
+.cf-app .table tbody tr:last-child > * { border-bottom-width: 0; }
+.cf-empty, .cf-app td.text-center.text-secondary { color: var(--muted) !important; text-align: center; padding: 2.5rem 1rem !important; }
+.cf-app .table-responsive { border-radius: 14px; }
+.cf-panel > .table-responsive { border: 1px solid var(--border); }
+
+/* ---------- Alerts (same look as .cf-alert) ---------- */
+.cf-app .alert {
+  display: flex; align-items: flex-start; gap: .7rem; padding: .75rem 1rem; margin-bottom: 1.2rem;
+  border-radius: 12px; font-size: .88rem; line-height: 1.5; color: var(--text);
+  border: 1px solid var(--border); background: var(--card);
+}
+.cf-app .alert-success { background: color-mix(in srgb, var(--green) 10%, transparent); border-color: color-mix(in srgb, var(--green) 35%, transparent); }
+.cf-app .alert-danger  { background: color-mix(in srgb, var(--rose) 10%, transparent);  border-color: color-mix(in srgb, var(--rose) 35%, transparent); }
+.cf-app .alert-info    { background: color-mix(in srgb, var(--cyan) 10%, transparent);  border-color: color-mix(in srgb, var(--cyan) 35%, transparent); }
+.cf-app .alert-warning { background: color-mix(in srgb, var(--amber) 10%, transparent); border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
+
+/* Reports: stat tiles + small-label tiles */
+.cf-app .card small { color: var(--muted); font-weight: 600; }
+.cf-app .card > h2 { font-size: 1.9rem; letter-spacing: -.03em; line-height: 1.15; margin-top: .2rem; }
+
+/* ---------- Entrance animation: same sequence as the dashboard ---------- */
+.cf-content > *, .cf-content .row > [class*="col-"] { animation: cf-rise .6s var(--ease) backwards; }
+.cf-content > :nth-child(2) { animation-delay: .06s; } .cf-content > :nth-child(3) { animation-delay: .12s; }
+.cf-content > :nth-child(4) { animation-delay: .18s; } .cf-content > :nth-child(5) { animation-delay: .24s; }
+.cf-content > :nth-child(n+6) { animation-delay: .3s; }
+/* Card hover lift identical to dashboard quick tiles */
+.cf-app .card, .cf-panel { transition: transform .25s var(--ease), border-color .25s ease, box-shadow .25s ease; }
+.cf-app .row > [class*="col-"] > .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--blue) 55%, var(--border)); box-shadow: 0 16px 38px rgba(79, 124, 255, .18); }
+
+@media (max-width: 640px) { .cf-page-heading { align-items: flex-start; flex-direction: column; } }
+
+/* ==========================================================================
+   Status badges, modals, loading states, breadcrumbs (shared components)
+   ========================================================================== */
+
+/* ---------- Status badges (.cf-pill + tone) ---------- */
+.cf-pill { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); border: 1px solid color-mix(in srgb, var(--muted) 35%, transparent); }
+.cf-pill-success { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, transparent); }
+.cf-pill-warn    { background: color-mix(in srgb, var(--amber) 14%, transparent); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
+.cf-pill-danger  { background: color-mix(in srgb, var(--rose) 14%, transparent);  color: var(--rose);  border-color: color-mix(in srgb, var(--rose) 40%, transparent); }
+.cf-pill-info    { background: color-mix(in srgb, var(--cyan) 14%, transparent);  color: var(--cyan);  border-color: color-mix(in srgb, var(--cyan) 40%, transparent); }
+.cf-pill-neutral { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); border-color: color-mix(in srgb, var(--muted) 35%, transparent); }
+.cf-app .badge { font-weight: 600; border-radius: 999px; }
+
+/* ---------- Modals / confirmation dialogs (Bootstrap modal mapped to tokens) ---------- */
+.cf-app .modal-content { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.cf-app .modal-header, .cf-app .modal-footer { border-color: var(--border); }
+.cf-app .modal-title { font-weight: 700; letter-spacing: -.02em; }
+.cf-app .btn-close { filter: invert(1) grayscale(1) brightness(1.6); }
+.modal-backdrop { --bs-backdrop-bg: #030614; }
+.cf-app .dropdown-menu { background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); --bs-dropdown-link-color: var(--text); --bs-dropdown-link-hover-bg: color-mix(in srgb, var(--blue) 12%, transparent); --bs-dropdown-link-hover-color: var(--text); }
+.cf-app .tooltip { --bs-tooltip-bg: var(--text); --bs-tooltip-color: var(--bg); }
+
+/* ---------- Breadcrumbs on every page ---------- */
+.cf-content .breadcrumb { margin-bottom: .5rem; padding: 0; background: transparent; }
+.cf-content .breadcrumb-item + .breadcrumb-item::before { color: var(--muted); }
+
+/* ---------- Loading state: buttons that are submitting, and busy tables ---------- */
+@keyframes cf-spin { to { transform: rotate(360deg); } }
+.cf-app .btn.is-loading, .cf-btn.is-loading { position: relative; pointer-events: none; opacity: .75; }
+.cf-app .btn.is-loading::before, .cf-btn.is-loading::before {
+  content: ""; width: .95em; height: .95em; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: cf-spin .7s linear infinite;
+}
+.cf-skeleton { border-radius: 8px; min-height: 1em; background: linear-gradient(90deg, color-mix(in srgb, var(--blue) 6%, var(--card)) 25%, color-mix(in srgb, var(--blue) 14%, var(--card)) 50%, color-mix(in srgb, var(--blue) 6%, var(--card)) 75%); background-size: 200% 100%; animation: cf-shimmer 1.4s linear infinite; }
+@keyframes cf-shimmer { to { background-position: -200% 0; } }
+
+/* Compact controls inside tables (attendance / grading rows) */
+.cf-app .table .form-control, .cf-app .table .form-select { padding: .45rem .7rem; font-size: .86rem; border-radius: 10px; }
+.cf-app .table .d-flex.gap-2 { align-items: center; }
+
+/* Spacing between a bare page title and the first block below it */
+.cf-content > h1 + .alert, .cf-content > h1 + .card, .cf-content > h1 + form { margin-top: 1rem; }

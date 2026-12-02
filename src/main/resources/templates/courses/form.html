@@ -4,8 +4,8 @@
 <head><title th:text="${pageTitle} + ' | CampusFlow'">Course | CampusFlow</title></head>
 <body>
 <main class="cf-content">
-  <div class="cf-page-heading"><div><p class="cf-eyebrow">ACADEMIC CATALOGUE</p><h1 th:text="${pageTitle}">Add course</h1><p>Course codes must be unique.</p></div></div>
-  <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+  <div class="cf-page-heading"><div><nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a th:href="@{/dashboard}">CampusFlow</a></li><li class="breadcrumb-item active" aria-current="page">Courses</li></ol></nav><p class="cf-eyebrow">ACADEMIC CATALOGUE</p><h1 th:text="${pageTitle}">Add course</h1><p>Course codes must be unique.</p></div></div>
+  <div th:replace="~{fragments/components :: flash}"></div>
   <section class="cf-panel cf-form-panel">
     <form method="post" th:action="@{/courses}" th:object="${course}">
       <input type="hidden" th:field="*{courseId}">

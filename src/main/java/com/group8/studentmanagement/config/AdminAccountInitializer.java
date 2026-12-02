@@ -31,7 +31,10 @@ public class AdminAccountInitializer {
                 return;
             }
 
-            if (userRepository.findByUsername(username).isPresent()) {
+            // The administrator may have changed their username in the profile page.
+            // Check the ADMIN role as well so a restart never creates a duplicate admin.
+            if (userRepository.findByUsername(username).isPresent()
+                    || userRepository.existsByRoleIgnoreCase("ADMIN")) {
                 System.out.println("Admin account already exists.");
                 return;
             }

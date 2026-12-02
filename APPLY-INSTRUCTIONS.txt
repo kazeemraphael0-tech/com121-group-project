@@ -1,23 +1,11 @@
-CAMPUSFLOW CATALOGUE STAGE 1
+CAMPUSFLOW OVERLAY APPLY INSTRUCTIONS
 
-Project root:
-C:\Users\femij\IdeaProjects\com121-group-project
+1. BACK UP the project folder and student_management_db first.
+2. Import database/migrations/002_admin_profiles.sql in phpMyAdmin (database: student_management_db).
+3. Extract this ZIP into C:\Users\femij\IdeaProjects\com121-group-project.
+4. Preserve the folder structure. Allow replacement for the two files listed as replaced in MANIFEST.md.
+5. In PowerShell, from the project folder, run:
+   & "C:\Program Files\JetBrains\IntelliJ IDEA 2026.3.0.1\plugins\maven-plugin\lib\maven3\bin\mvn.cmd" clean test
+6. Start the app and follow OVERLAY-README.md for manual checks.
 
-Before applying:
-- Stop the application.
-- Make a local backup of the project folder.
-- Do not run schema.sql or any DROP/TRUNCATE statements.
-
-Apply:
-- Extract the ZIP into the project root.
-- Preserve the directory structure and replace only the files listed in MANIFEST.md.
-- Open PowerShell in the project root and run:
-  mvn test
-  mvn spring-boot:run
-
-After startup and login:
-- Departments: http://localhost:8080/departments
-- Courses: http://localhost:8080/courses
-
-The application requires migration 001 to have been applied to student_management_db.
-No GitHub changes are made by this ZIP.
+No GitHub push, commit, or branch update is part of these instructions.

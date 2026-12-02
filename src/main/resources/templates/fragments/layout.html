@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="shell(title, active, content)">
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org" th:fragment="shell(title, active, content)">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:replace="${title}">CampusFlow</title>
@@ -8,10 +8,9 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/dashboard.css}"><link rel="stylesheet" th:href="@{/css/campusflow-modules.css}">
-  <link rel="stylesheet" th:href="@{/css/campusflow-catalogue.css}"><script th:src="@{/js/campusflow.js}" defer></script>
+  <script th:src="@{/js/campusflow.js}" defer></script>
 </head>
 <body>
-<input type="checkbox" id="theme-toggle" class="visually-hidden" role="switch" aria-label="Switch between dark and light theme">
 <input type="checkbox" id="nav-toggle" class="visually-hidden" aria-label="Open or close the navigation menu">
 <div class="cf-app">
   <aside class="cf-sidebar" id="sidebar" aria-label="Main navigation">
@@ -22,12 +21,13 @@
       <a class="cf-nav-link" th:href="@{/students}" th:classappend="${active == 'students'} ? 'active'"><i class="bi bi-people-fill"></i>Students</a>
       <a class="cf-nav-link" th:href="@{/courses}" th:classappend="${active == 'courses'} ? 'active'"><i class="bi bi-journal-bookmark-fill"></i>Courses</a>
       <a class="cf-nav-link" th:href="@{/departments}" th:classappend="${active == 'departments'} ? 'active'"><i class="bi bi-building-fill"></i>Departments</a>
-      <span class="cf-nav-link cf-nav-disabled" aria-disabled="true"><i class="bi bi-calendar-check-fill"></i>Attendance<em class="cf-soon">Soon</em></span>
-      <span class="cf-nav-link cf-nav-disabled" aria-disabled="true"><i class="bi bi-award-fill"></i>Results<em class="cf-soon">Soon</em></span>
-      <span class="cf-nav-link cf-nav-disabled" aria-disabled="true"><i class="bi bi-bar-chart-line-fill"></i>Reports<em class="cf-soon">Soon</em></span>
-      <span class="cf-nav-link cf-nav-disabled" aria-disabled="true"><i class="bi bi-gear-fill"></i>Settings<em class="cf-soon">Soon</em></span>
+      <a class="cf-nav-link" th:href="@{/registrations}" th:classappend="${active == 'registrations'} ? 'active'"><i class="bi bi-card-checklist"></i>Registrations</a>
+      <a class="cf-nav-link" th:href="@{/attendance}" th:classappend="${active == 'attendance'} ? 'active'"><i class="bi bi-calendar-check-fill"></i>Attendance</a>
+      <a class="cf-nav-link" th:href="@{/results}" th:classappend="${active == 'results'} ? 'active'"><i class="bi bi-award-fill"></i>Results</a>
+      <a class="cf-nav-link" th:href="@{/reports}" th:classappend="${active == 'reports'} ? 'active'"><i class="bi bi-bar-chart-line-fill"></i>Reports</a>
+      <a class="cf-nav-link" th:href="@{/settings}" th:classappend="${active == 'settings'} ? 'active'"><i class="bi bi-gear-fill"></i>Settings</a>
     </nav>
-    <div class="cf-side-note"><i class="bi bi-hourglass-split"></i><p>Attendance, results, reports and settings are being added in the next implementation stages.</p></div>
+    <div class="cf-side-note"><i class="bi bi-shield-check"></i><p>Academic operations are managed from this secure administration workspace.</p></div>
   </aside>
   <label for="nav-toggle" class="cf-backdrop" aria-hidden="true"></label>
   <div class="cf-main">
@@ -36,10 +36,9 @@
       <a class="cf-brand cf-brand-mobile" th:href="@{/dashboard}"><span class="cf-brand-mark"><i class="bi bi-mortarboard-fill"></i></span><span class="cf-brand-name">Campus<span>Flow</span></span></a>
       <form class="cf-search" role="search" th:action="@{/students}" method="get"><i class="bi bi-search"></i><input type="search" name="q" class="form-control" placeholder="Search students..." aria-label="Search students"></form>
       <div class="cf-header-actions">
-        <label for="theme-toggle" class="cf-icon-btn cf-theme-btn" aria-label="Toggle light or dark theme" title="Toggle theme"><i class="bi bi-moon-stars-fill icon-dark"></i><i class="bi bi-sun-fill icon-light"></i></label>
         <details class="cf-dropdown"><summary class="cf-icon-btn" aria-label="Notifications"><i class="bi bi-bell-fill"></i></summary><div class="cf-menu cf-menu-wide"><div class="cf-menu-head">Notifications</div><div class="cf-menu-item"><i class="bi bi-inbox"></i><div><strong>Nothing new</strong><small>Notifications will appear here when available.</small></div></div></div></details>
         <details class="cf-dropdown"><summary class="cf-profile" aria-label="Administrator menu"><span class="cf-avatar" th:text="${adminInitials}">AD</span><span class="cf-profile-text"><strong th:text="${adminName}">Administrator</strong><small>System Admin</small></span><i class="bi bi-chevron-down cf-chevron"></i></summary>
-          <div class="cf-menu"><div class="cf-menu-item cf-menu-disabled" aria-disabled="true"><i class="bi bi-person-circle"></i><div><strong>My profile</strong><small>Next implementation stage</small></div></div><div class="cf-menu-item cf-menu-disabled" aria-disabled="true"><i class="bi bi-gear"></i><div><strong>Settings</strong><small>Next implementation stage</small></div></div>
+          <div class="cf-menu"><a class="cf-menu-item" th:href="@{/profile}"><i class="bi bi-person-circle"></i><div><strong>My profile</strong></div></a><a class="cf-menu-item" th:href="@{/settings}"><i class="bi bi-gear"></i><div><strong>Settings</strong></div></a>
             <form th:action="@{/logout}" method="post" class="m-0"><button type="submit" class="cf-menu-item cf-menu-btn-row"><i class="bi bi-box-arrow-right"></i><div><strong>Log out</strong></div></button></form>
           </div>
         </details>

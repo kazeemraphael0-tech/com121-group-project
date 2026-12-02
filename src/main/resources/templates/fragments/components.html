@@ -3,7 +3,7 @@
   Reusable CampusFlow components.
 
   flash        : success / error alerts from RedirectAttributes flash attributes
-                 "flashSuccess" and "flashError".
+                 "successMessage"/"errorMessage" (and the legacy "flashSuccess"/"flashError").
                  <div th:replace="~{fragments/components :: flash}"></div>
 
   pageHead     : breadcrumb, title and subtitle for the left side of .cf-welcome.
@@ -22,11 +22,11 @@
 <body>
 
   <th:block th:fragment="flash">
-    <div class="cf-alert cf-alert-success" role="status" th:if="${flashSuccess}">
-      <i class="bi bi-check-circle-fill"></i><span th:text="${flashSuccess}">Saved.</span>
+    <div class="cf-alert cf-alert-success" role="status" th:if="${successMessage != null or flashSuccess != null}">
+      <i class="bi bi-check-circle-fill"></i><span th:text="${successMessage != null ? successMessage : flashSuccess}">Saved.</span>
     </div>
-    <div class="cf-alert cf-alert-error" role="alert" th:if="${flashError}">
-      <i class="bi bi-exclamation-circle-fill"></i><span th:text="${flashError}">Something went wrong.</span>
+    <div class="cf-alert cf-alert-error" role="alert" th:if="${errorMessage != null or flashError != null}">
+      <i class="bi bi-exclamation-circle-fill"></i><span th:text="${errorMessage != null ? errorMessage : flashError}">Something went wrong.</span>
     </div>
   </th:block>
 

@@ -4,17 +4,16 @@
 <head><title>Courses | CampusFlow</title></head>
 <body>
 <main class="cf-content">
-  <div class="cf-page-heading"><div><p class="cf-eyebrow">ACADEMIC CATALOGUE</p><h1>Courses</h1><p>Manage course codes, titles, credit units and levels.</p></div><a class="btn btn-primary" th:href="@{/courses/new}"><i class="bi bi-plus-lg"></i> Add course</a></div>
-  <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
-  <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+  <div class="cf-page-heading"><div><nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a th:href="@{/dashboard}">CampusFlow</a></li><li class="breadcrumb-item active" aria-current="page">Courses</li></ol></nav><p class="cf-eyebrow">ACADEMIC CATALOGUE</p><h1>Courses</h1><p>Manage course codes, titles, credit units and levels.</p></div><a class="btn btn-primary" th:href="@{/courses/new}"><i class="bi bi-plus-lg"></i> Add course</a></div>
+  <div th:replace="~{fragments/components :: flash}"></div>
   <section class="cf-panel">
     <form class="cf-filter-row" method="get" th:action="@{/courses}"><input class="form-control" type="search" name="q" th:value="${q}" placeholder="Search course code or title"><button class="btn btn-outline-primary" type="submit">Search</button><a class="btn btn-outline-secondary" th:href="@{/courses}">Clear</a></form>
     <div class="table-responsive"><table class="table align-middle cf-data-table">
-      <thead><tr><th>Course code</th><th>Course title</th><th>Units</th><th>Department ID</th><th>Level</th><th>Actions</th></tr></thead>
+      <thead><tr><th>Course code</th><th>Course title</th><th>Units</th><th>Department</th><th>Level</th><th>Actions</th></tr></thead>
       <tbody>
       <tr th:each="c : ${courses}">
         <td class="fw-semibold" th:text="${c.courseCode}">COM121</td><td th:text="${c.courseTitle}">Introduction to Computing</td>
-        <td th:text="${c.creditUnits}">2</td><td th:text="${c.departmentId}">1</td>
+        <td th:text="${c.creditUnits}">2</td><td th:text="${departmentNames != null and departmentNames[c.departmentId] != null ? departmentNames[c.departmentId] : c.departmentId}">Computer Science</td>
         <td th:text="${c.level == 1 ? 'ND1' : 'ND2'}">ND1</td>
         <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" th:href="@{/courses/{id}/edit(id=${c.courseId})}">Edit</a>
           <form class="d-inline" method="post" th:action="@{/courses/{id}/delete(id=${c.courseId})}" onsubmit="return confirm('Delete this course?');"><button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form></td>

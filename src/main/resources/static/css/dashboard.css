@@ -1,7 +1,7 @@
 /* ==========================================================================
    CampusFlow - Dashboard styles (Member 16)
-   Pure CSS: theme switch, mobile menu, dropdowns, charts and animations.
-   Theme: dark by default. Ticking #theme-toggle switches to light.
+   Pure CSS: mobile menu, dropdowns, charts and animations.
+   Theme: dark only (light/dark switch removed).
    ========================================================================== */
 
 /* ---------- Design tokens ---------- */
@@ -27,32 +27,12 @@
   --radius: 16px;
   --ease: cubic-bezier(.22, .8, .24, 1);
 }
-#theme-toggle:checked ~ .cf-app {
-  --bg: #f1f4fc;
-  --bg-glow-1: rgba(79, 124, 255, .10);
-  --bg-glow-2: rgba(139, 92, 246, .08);
-  --sidebar: #ffffff;
-  --card: #ffffff;
-  --card-hover: #f8faff;
-  --border: #e1e7f5;
-  --text: #0f1535;
-  --muted: #5f6b94;
-  --blue: #3b6cf0;
-  --purple: #7c4ddb;
-  --cyan: #0891b2;
-  --green: #047857;
-  --rose: #e11d48;
-  --amber: #b45309;
-  --shadow: 0 8px 24px rgba(30, 41, 90, .08);
-}
 
 /* ---------- Base ---------- */
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #0a0f24; }
-body:has(#theme-toggle:checked) { background: #f1f4fc; }
 /* Stop the page scrolling behind the open mobile menu */
 @media (max-width: 991.98px) { body:has(#nav-toggle:checked) { overflow: hidden; } }
-#theme-toggle:checked ~ .cf-app { color-scheme: light; }
 
 .cf-app {
   min-height: 100vh;
@@ -70,14 +50,13 @@ body:has(#theme-toggle:checked) { background: #f1f4fc; }
 .cf-app h1, .cf-app h2 { margin: 0; letter-spacing: -.02em; }
 .cf-app p { margin: 0; }
 
-/* Smooth theme switching on every themed surface */
+/* Shared transitions on every surface */
 .cf-sidebar, .cf-header, .cf-card, .cf-menu, .cf-icon-btn, .cf-search .form-control,
 .cf-action, .cf-nav-link, .cf-date, .cf-profile {
   transition: background-color .35s ease, border-color .35s ease, color .35s ease, box-shadow .25s ease, transform .25s var(--ease);
 }
 
 /* Visible keyboard focus */
-#theme-toggle:focus-visible ~ .cf-app .cf-theme-btn,
 #nav-toggle:focus-visible ~ .cf-app .cf-menu-btn,
 .cf-app a:focus-visible, .cf-app summary:focus-visible, .cf-app button:focus-visible,
 .cf-app .cf-icon-btn:focus-visible {
@@ -180,11 +159,6 @@ body:has(#theme-toggle:checked) { background: #f1f4fc; }
 .cf-icon-btn:hover { transform: translateY(-2px); border-color: var(--blue); }
 .cf-dot { position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--rose); border: 2px solid var(--card); }
 
-/* Theme icons: moon in dark mode, sun in light mode */
-.cf-theme-btn .icon-light { display: none; color: var(--amber); }
-.cf-theme-btn .icon-dark { color: var(--purple); }
-#theme-toggle:checked ~ .cf-app .cf-theme-btn .icon-light { display: block; }
-#theme-toggle:checked ~ .cf-app .cf-theme-btn .icon-dark { display: none; }
 
 /* ---------- Dropdowns (native <details>) ---------- */
 .cf-dropdown { position: relative; }

@@ -5,11 +5,10 @@
 <body>
 <main class="cf-content">
   <div class="cf-page-heading">
-    <div><p class="cf-eyebrow">ACADEMIC CATALOGUE</p><h1>Departments</h1><p>Manage departments and their faculties.</p></div>
+    <div><nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a th:href="@{/dashboard}">CampusFlow</a></li><li class="breadcrumb-item active" aria-current="page">Departments</li></ol></nav><p class="cf-eyebrow">ACADEMIC CATALOGUE</p><h1>Departments</h1><p>Manage departments and their faculties.</p></div>
     <a class="btn btn-primary" th:href="@{/departments/new}"><i class="bi bi-plus-lg"></i> Add department</a>
   </div>
-  <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
-  <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+  <div th:replace="~{fragments/components :: flash}"></div>
   <section class="cf-panel">
     <form class="cf-filter-row" method="get" th:action="@{/departments}">
       <input class="form-control" type="search" name="q" th:value="${q}" placeholder="Search department or faculty">

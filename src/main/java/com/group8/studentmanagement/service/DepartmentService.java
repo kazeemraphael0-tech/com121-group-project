@@ -30,7 +30,7 @@ public class DepartmentService {
 
     @Transactional(readOnly = true)
     public Department get(Integer id) {
-        return departments.findById(id).orElseThrow(() -> new IllegalArgumentException("Department not found."));
+        return departments.findById(id).orElseThrow(() -> new com.group8.studentmanagement.exception.NotFoundException("Department not found."));
     }
 
     public Department save(Department department) {

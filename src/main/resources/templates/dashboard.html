@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   CampusFlow - Main Dashboard (Member 16 design, moved onto the shared layout).
-  Layout (sidebar, header, theme toggle, mobile menu) comes from fragments/layout.html.
+  Layout (sidebar, header, mobile menu) comes from fragments/layout.html.
   The original standalone preview remains in member16-dashboard-preview/.
 -->
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
@@ -53,7 +53,7 @@
                 <span class="cf-stat-label">Total Courses</span>
                 <strong class="cf-stat-value"
                         th:text="${totalCourses != null ? #numbers.formatInteger(totalCourses, 1, 'COMMA') : '—'}">—</strong>
-                <span class="cf-stat-note">Available in a later phase</span>
+                <span class="cf-stat-note">Live database count</span>
               </div>
             </article>
           </div>
@@ -75,7 +75,7 @@
               <div class="cf-stat-body">
                 <span class="cf-stat-label">Today's Attendance</span>
                 <strong class="cf-stat-value" th:text="${todaysAttendance != null ? todaysAttendance : '—'}">—</strong>
-                <span class="cf-stat-note">Available in a later phase</span>
+                <span class="cf-stat-note">Live database count</span>
               </div>
             </article>
           </div>
@@ -146,10 +146,11 @@
               </header>
 
               <ul class="cf-activity">
-                <li class="cf-empty">
-                  <i class="bi bi-inbox"></i>
-                  <span>No recent activity to show yet. Activity logging is introduced in a later phase.</span>
+                <li th:each="activity : ${recentActivities}">
+                  <i class="bi bi-activity"></i>
+                  <span><strong th:text="${activity.description}">Activity</strong><small class="d-block text-secondary" th:text="${activity.actor_username + ' · ' + activity.created_at}"></small></span>
                 </li>
+                <li class="cf-empty" th:if="${#lists.isEmpty(recentActivities)}"><i class="bi bi-inbox"></i><span>No recorded activity yet.</span></li>
               </ul>
             </article>
           </div>
@@ -164,7 +165,7 @@
               </header>
 
               <div class="cf-actions">
-                <a class="cf-action" th:href="@{/students/add}">
+                <a class="cf-action" th:href="@{/students/new}">
                   <span class="cf-stat-icon tone-blue"><i class="bi bi-person-plus-fill"></i></span>
                   <strong>Add Student</strong>
                   <small>Register a new student</small>
@@ -174,18 +175,16 @@
                   <strong>View Students</strong>
                   <small>Browse all records</small>
                 </a>
-                <div class="cf-action cf-action-disabled" aria-disabled="true">
+                <a class="cf-action" th:href="@{/courses}">
                   <span class="cf-stat-icon tone-purple"><i class="bi bi-journal-bookmark-fill"></i></span>
                   <strong>Manage Courses</strong>
                   <small>Edit the course catalogue</small>
-                  <span class="badge cf-badge-pending">Coming soon</span>
-                </div>
-                <div class="cf-action cf-action-disabled" aria-disabled="true">
+                </a>
+                <a class="cf-action" th:href="@{/reports}">
                   <span class="cf-stat-icon tone-green"><i class="bi bi-bar-chart-line-fill"></i></span>
                   <strong>View Reports</strong>
                   <small>Summaries and exports</small>
-                  <span class="badge cf-badge-pending">Coming soon</span>
-                </div>
+                </a>
               </div>
             </article>
           </div>

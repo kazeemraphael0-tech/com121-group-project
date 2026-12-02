@@ -11,6 +11,18 @@
     }
   });
 
+  // Loading state: show a spinner and block double-submits once a form is really submitting.
+  document.addEventListener('submit', function (event) {
+    if (event.defaultPrevented) { return; }
+    var btn = event.submitter;
+    if (!btn || !btn.classList || !btn.classList.contains('btn')) { return; }
+    setTimeout(function () { btn.classList.add('is-loading'); btn.setAttribute('aria-busy', 'true'); }, 0);
+  });
+  window.addEventListener('pageshow', function () {
+    var busy = document.querySelectorAll('.is-loading');
+    for (var i = 0; i < busy.length; i++) { busy[i].classList.remove('is-loading'); busy[i].removeAttribute('aria-busy'); }
+  });
+
   // Close open header dropdowns on outside click or Escape.
   function closeDropdowns(except) {
     var open = document.querySelectorAll('details.cf-dropdown[open]');

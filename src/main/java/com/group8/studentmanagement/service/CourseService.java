@@ -30,7 +30,7 @@ public class CourseService {
 
     @Transactional(readOnly = true)
     public Course get(Integer id) {
-        return courses.findById(id).orElseThrow(() -> new IllegalArgumentException("Course not found."));
+        return courses.findById(id).orElseThrow(() -> new com.group8.studentmanagement.exception.NotFoundException("Course not found."));
     }
 
     public Course save(Course course) {
